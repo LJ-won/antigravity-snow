@@ -17,19 +17,23 @@
 
 ## 설치 및 실행 (Windows 10 / 11)
 
-### 방법 1: 소스에서 직접 빌드 & 설치 (추천 — SmartScreen 경고 없음)
-Windows에 기본 내장된 `csc.exe`로 1초 만에 로컬 컴파일 후 `%LOCALAPPDATA%\AntigravitySnow`에 설치하고 시작 프로그램으로 등록합니다.
+### 방법 1: PowerShell 한 줄로 자동 빌드 & 설치 (추천 — SmartScreen 경고 없음)
+아무 폴더에서나 PowerShell을 열고 아래 한 줄만 붙여넣으면 소스를 내려받아 Windows 기본 `csc.exe`로 1초 만에 로컬 컴파일한 뒤 `%LOCALAPPDATA%\AntigravitySnow`에 설치·자동 시작 등록·실행까지 한 번에 끝납니다.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+irm https://raw.githubusercontent.com/LJ-won/antigravity-snow/main/install.ps1 | iex
 ```
 
+*(이미 저장소를 다운로드한 폴더 안이라면 `powershell -ExecutionPolicy Bypass -File .\install.ps1`로도 설치할 수 있습니다.)*
+
 ### 방법 2: 포터블 `.exe` 바로 실행
-GitHub **Releases**에서 `AntigravitySnow.exe`를 내려받아 원하는 폴더에 두고 더블클릭하면 바로 실행됩니다.
+[GitHub Releases](https://github.com/LJ-won/antigravity-snow/releases/latest)에서 `AntigravitySnow.exe`를 내려받아 원하는 폴더에 두고 더블클릭하면 바로 실행됩니다.
 
 ### 제거 방법
+아무 PowerShell 창에서 아래 한 줄만 실행하면 프로세스 종료, 시작 프로그램 해제, 설치 폴더 및 설정까지 깔끔하게 제거됩니다.
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
+irm https://raw.githubusercontent.com/LJ-won/antigravity-snow/main/uninstall.ps1 | iex
 ```
 
 ## License
