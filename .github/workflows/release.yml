@@ -1,0 +1,45 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build AntigravitySnow.exe
+        shell: pwsh
+        run: .\build.ps1
+
+      - name: Package release archive & checksums
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Copy-Item AntigravitySnow.exe dist/
+          Copy-Item README.md dist/
+          Copy-Item LICENSE dist/
+          Compress-Archive -Path dist/* -DestinationPath AntigravitySnow-win-x64.zip -Force
+          $h1 = (Get-FileHash AntigravitySnow.exe -Algorithm SHA256).Hash
+          $h2 = (Get-FileHash AntigravitySnow-win-x64.zip -Algorithm SHA256).Hash
+          @(
+            "$h1  AntigravitySnow.exe"
+            "$h2  AntigravitySnow-win-x64.zip"
+          ) | Set-Content -Path SHA256SUMS.txt -Encoding ascii
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            AntigravitySnow.exe
+            AntigravitySnow-win-x64.zip
+            SHA256SUMS.txt

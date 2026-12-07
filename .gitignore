@@ -1,0 +1,14 @@
+# Compiled binaries and release artifacts (distributed via GitHub Releases)
+*.exe
+*.pdb
+*.zip
+dist/
+SHA256SUMS.txt
+
+# Editor / OS clutter
+.vs/
+.vscode/
+*.user
+Thumbs.db
+Desktop.ini
+*.log
