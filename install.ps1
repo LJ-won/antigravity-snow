@@ -39,6 +39,8 @@ try {
     Write-Host "Compiling AntigravitySnow.exe locally..."
     & $csc `
         /nologo `
+        /utf8output `
+        /codepage:65001 `
         /target:winexe `
         /optimize+ `
         /unsafe+ `

@@ -12,6 +12,8 @@ if (-not (Test-Path $csc)) {
 
 & $csc `
     /nologo `
+    /utf8output `
+    /codepage:65001 `
     /target:winexe `
     /optimize+ `
     /unsafe+ `
